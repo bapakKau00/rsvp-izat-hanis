@@ -1,5 +1,13 @@
 # Publishes the site/ folder to GitHub Pages on every push to main.
-# site/index.html becomes the home page; site/classic/ is at /classic/.
+#
+# ┌──────────────────────────────────────────────────────────────┐
+# │  FRONT PAGE SWITCH: set MAIN to  classic  or  cinematic       │
+# │  The chosen design opens at  https://<you>.github.io/<repo>/  │
+# │  Both designs also stay at  /classic/  and  /cinematic/       │
+# └──────────────────────────────────────────────────────────────┘
+env:
+  MAIN: classic
+
 name: Deploy site to GitHub Pages
 
 on:
@@ -24,9 +32,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Build (put the chosen design at the front)
+        run: |
+          test -f "site/$MAIN/index.html" || { echo "MAIN must be classic or cinematic"; exit 1; }
+          rm -rf _site && cp -r site _site
+          # same page, served one folder up, so ../assets/ becomes assets/
+          sed 's#\.\./assets/#assets/#g' "site/$MAIN/index.html" > _site/index.html
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
