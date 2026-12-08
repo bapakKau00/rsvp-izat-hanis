@@ -183,7 +183,7 @@ img{display:block;max-width:100%}
   box-shadow:var(--card-ring),0 30px 60px -20px rgba(0,0,0,.45)}
 .card::before{content:"";position:absolute;inset:10px;border-radius:22px;border:1px solid rgba(184,149,90,.55);pointer-events:none}
 /* islamic pattern inside the card, tinted with the theme colour; strength = opacity */
-.card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--tile);opacity:.13;
+.card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--tile);opacity:.07;
   -webkit-mask:url("../assets/images/pattern-mask.png") center top/110px repeat;mask:url("../assets/images/pattern-mask.png") center top/110px repeat}
 .card .knot{position:absolute;left:50%;top:-4px;width:14px;height:14px;margin-left:-7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 3px var(--frame)}
 .card h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.25rem;letter-spacing:.3em;text-transform:uppercase;color:var(--plum-d)}
@@ -198,12 +198,17 @@ img{display:block;max-width:100%}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 
-/* countdown arches */
-.arches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px}
-.arch{position:relative;height:96px;border-radius:999px 999px 12px 12px;border:1.5px solid var(--plum-l);overflow:hidden;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.arch::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fill,0%);background:linear-gradient(180deg,var(--blush),var(--blush-2));transition:height .8s ease}
-.arch b{position:relative;font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;line-height:1;color:var(--plum-d)}
-.arch-l{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* countdown: four mihrab arches */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 8px}
+.cd-u{position:relative;aspect-ratio:60/86;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:17%;filter:drop-shadow(0 12px 14px rgba(40,20,28,.22))}
+.cd-u svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cd-u .o{fill:url(#cdg);stroke:var(--gold);stroke-width:1.6}
+.cd-u .i{fill:none;stroke:var(--gold-l);stroke-width:.6;opacity:.75}
+.cd-u .s{fill:var(--gold-l)}
+.cd-u b{position:relative;display:block;font-family:'Cormorant Garamond',serif;font-size:2.05rem;font-weight:600;line-height:1;color:#fff8ec;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cd-u b.tick{animation:cdTick .55s cubic-bezier(.2,.8,.2,1)}
+.cd-u small{position:relative;margin-top:7px;font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+@keyframes cdTick{from{opacity:0;transform:translateY(-45%) scale(.9)}to{opacity:1;transform:none}}
 .btn-col{display:grid;gap:10px;justify-items:center;margin-top:22px}
 .btn-col .btn{min-width:240px}
 
@@ -228,9 +233,10 @@ img{display:block;max-width:100%}
 form{display:grid;gap:16px;text-align:left;margin-top:18px}
 .lbl{display:block;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
 .lbl em{font-style:normal;letter-spacing:.04em;text-transform:none;font-weight:400}
-.input{width:100%;border:0;border-bottom:1px solid #d9c7bb;background:transparent;padding:10px 2px;font-size:1rem;font-family:'Cormorant Garamond',serif;font-size:1.15rem;transition:border-color .2s}
-.input:focus{outline:none;border-color:var(--plum)}
-textarea.input{min-height:80px;resize:vertical;border:1px solid #e3d4c8;border-radius:12px;padding:12px}
+.input{width:100%;border:1px solid #e3d4c8;background:#fff;border-radius:12px;padding:12px 14px;font-size:.98rem;transition:border-color .2s,box-shadow .2s}
+.input::placeholder{color:#b9a9ae}
+.input:focus{outline:none;border-color:var(--plum-l);box-shadow:0 0 0 3px color-mix(in srgb,var(--plum-l) 22%,transparent)}
+textarea.input{min-height:96px;resize:vertical}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt>span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 14px;border-radius:16px;border:1px solid #e3d4c8;background:#fff;cursor:pointer;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--muted);transition:all .25s}
@@ -639,13 +645,12 @@ body.locked .nav{transform:translate(-50%,140%);opacity:0}
         <h2><span class="ms">Simpan Tarikh</span><span class="en">Save the Date</span></h2>
         <span class="rule"></span>
         <p class="big"><span class="ms">Sabtu, 10 Jun 2028</span><span class="en">Saturday, 10 June 2028</span></p>
-        <div class="arches" id="arches">
-          <div class="arch" data-u="d"><b>0</b></div>
-          <div class="arch" data-u="h"><b>0</b></div>
-          <div class="arch" data-u="m"><b>0</b></div>
-          <div class="arch" data-u="s"><b>0</b></div>
+        <div class="cd" id="cd">
+          <div class="cd-u" data-u="d"><svg viewBox="0 0 60 86" aria-hidden="true"><defs><linearGradient id="cdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--plum)"/><stop offset="1" style="stop-color:var(--plum-d)"/></linearGradient></defs><path class="o" d="M2 84V37C2 21 15 10 30 2C45 10 58 21 58 37V84Z"/><path class="i" d="M6.5 79.5V38C6.5 24 17 14.5 30 7.5C43 14.5 53.5 24 53.5 38V79.5Z"/><g class="s"><rect x="27.2" y="19.2" width="5.6" height="5.6"/><rect x="27.2" y="19.2" width="5.6" height="5.6" transform="rotate(45 30 22)"/></g></svg><b>0</b><small><span class="ms">Hari</span><span class="en">Days</span></small></div>
+          <div class="cd-u" data-u="h"><svg viewBox="0 0 60 86" aria-hidden="true"><path class="o" d="M2 84V37C2 21 15 10 30 2C45 10 58 21 58 37V84Z"/><path class="i" d="M6.5 79.5V38C6.5 24 17 14.5 30 7.5C43 14.5 53.5 24 53.5 38V79.5Z"/><g class="s"><rect x="27.2" y="19.2" width="5.6" height="5.6"/><rect x="27.2" y="19.2" width="5.6" height="5.6" transform="rotate(45 30 22)"/></g></svg><b>0</b><small><span class="ms">Jam</span><span class="en">Hours</span></small></div>
+          <div class="cd-u" data-u="m"><svg viewBox="0 0 60 86" aria-hidden="true"><path class="o" d="M2 84V37C2 21 15 10 30 2C45 10 58 21 58 37V84Z"/><path class="i" d="M6.5 79.5V38C6.5 24 17 14.5 30 7.5C43 14.5 53.5 24 53.5 38V79.5Z"/><g class="s"><rect x="27.2" y="19.2" width="5.6" height="5.6"/><rect x="27.2" y="19.2" width="5.6" height="5.6" transform="rotate(45 30 22)"/></g></svg><b>0</b><small><span class="ms">Minit</span><span class="en">Mins</span></small></div>
+          <div class="cd-u" data-u="s"><svg viewBox="0 0 60 86" aria-hidden="true"><path class="o" d="M2 84V37C2 21 15 10 30 2C45 10 58 21 58 37V84Z"/><path class="i" d="M6.5 79.5V38C6.5 24 17 14.5 30 7.5C43 14.5 53.5 24 53.5 38V79.5Z"/><g class="s"><rect x="27.2" y="19.2" width="5.6" height="5.6"/><rect x="27.2" y="19.2" width="5.6" height="5.6" transform="rotate(45 30 22)"/></g></svg><b>0</b><small><span class="ms">Saat</span><span class="en">Secs</span></small></div>
         </div>
-        <div class="arch-l"><span><span class="ms">Hari</span><span class="en">Days</span></span><span><span class="ms">Jam</span><span class="en">Hours</span></span><span><span class="ms">Minit</span><span class="en">Mins</span></span><span><span class="ms">Saat</span><span class="en">Secs</span></span></div>
         <p class="lead" id="cdDone" hidden><span class="ms">Alhamdulillah, majlis telah selamat berlangsung.</span><span class="en">Alhamdulillah, the reception has taken place.</span></p>
         <div class="btn-col">
           <a class="btn line sm" id="gcal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Google Calendar</a>
@@ -1098,17 +1103,19 @@ const CONFIG = {
     $$('.reveal').forEach(el => io.observe(el));
   };
 
-  /* ---------- countdown arches ---------- */
+  /* ---------- countdown (mihrab arches) ---------- */
   const target = new Date(CONFIG.eventStart).getTime();
   const tick = () => {
     let d = target - Date.now();
-    if (d <= 0) { $('#arches').style.display = 'none'; $('.arch-l').style.display = 'none'; $('#cdDone').hidden = false; return; }
+    if (d <= 0) { $('#cd').style.display = 'none'; $('#cdDone').hidden = false; return; }
     const v = { d: Math.floor(d / 864e5), h: Math.floor(d / 36e5) % 24, m: Math.floor(d / 6e4) % 60, s: Math.floor(d / 1e3) % 60 };
-    const max = { d: 365, h: 24, m: 60, s: 60 };
-    $$('.arch').forEach(a => {
-      const u = a.dataset.u;
-      a.querySelector('b').textContent = String(v[u]).padStart(u === 'd' ? 1 : 2, '0');
-      a.style.setProperty('--fill', Math.min(100, v[u] / max[u] * 100) + '%');
+    $$('.cd-u').forEach(a => {
+      const u = a.dataset.u, b = a.querySelector('b');
+      const txt = String(v[u]).padStart(u === 'd' ? 1 : 2, '0');
+      if (b.textContent !== txt) {                 // new number drops in
+        b.textContent = txt;
+        b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick');
+      }
     });
     setTimeout(tick, 1000);
   };
